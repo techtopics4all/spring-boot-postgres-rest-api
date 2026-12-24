@@ -1,6 +1,7 @@
 package com.coderworld.employees.model;
 
 import jakarta.persistence.*;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Entity
@@ -23,8 +24,8 @@ public class Employee {
     @Column(nullable = false, length = 50)
     private String department;
 
-    @Column(nullable = false)
-    private double salary;
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal salary;
 
     @Column(nullable = false)
     private LocalDate hireDate;
@@ -34,12 +35,12 @@ public class Employee {
     }
 
     public Employee(String firstName, String lastName, String email,
-                    String department, double salary, LocalDate hireDate) {
+                    String department, BigDecimal salary, LocalDate hireDate) {
         update(firstName, lastName, email, department, salary, hireDate);
     }
 
     public void update(String firstName, String lastName, String email,
-                       String department, double salary, LocalDate hireDate) {
+                       String department, BigDecimal salary, LocalDate hireDate) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
@@ -53,6 +54,6 @@ public class Employee {
     public String getLastName() { return lastName; }
     public String getEmail() { return email; }
     public String getDepartment() { return department; }
-    public double getSalary() { return salary; }
+    public BigDecimal getSalary() { return salary; }
     public LocalDate getHireDate() { return hireDate; }
 }

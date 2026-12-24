@@ -57,18 +57,18 @@ You need Java 21 or newer and PostgreSQL. Maven comes with the project (`./mvnw`
 
 ## Follow the video step by step
 
-Each step in the video is one commit, with a tag:
+Each step in the video is one commit. Open the commit history on GitHub to see the code at any step:
 
-| Tag | What it adds |
+| Commit | What it adds |
 |---|---|
-| `step-1` | Project setup, `application.yml`, Flyway migration `V1__create_employees.sql` |
-| `step-2a` | The AI's first entity, with `double salary`: the app refuses to start (schema validation) |
-| `step-2` | Fixed entity with `BigDecimal salary` |
-| `step-3` | Repository, DTOs, the AI's first service, and the controller. Has the real bugs from the video: `Optional.get()` gives 500, duplicate emails give 500, `deleteById` returns 204 for a missing employee |
-| `step-4` | Custom exceptions, `GlobalExceptionHandler` with `ProblemDetail`, and the fixed service |
-| `step-5` | Unit tests and MockMvc tests (the final code) |
+| Step 1 | Project setup, `application.yml`, Flyway migration `V1__create_employees.sql` |
+| Step 2a | The AI's first entity, with `double salary`: the app refuses to start (schema validation) |
+| Step 2 | Fixed entity with `BigDecimal salary` |
+| Step 3 | Repository, DTOs, the AI's first service, and the controller. Has the real bugs from the video: `Optional.get()` gives 500, duplicate emails give 500, `deleteById` returns 204 for a missing employee |
+| Step 4 | Custom exceptions, `GlobalExceptionHandler` with `ProblemDetail`, and the fixed service |
+| Step 5 | Unit tests and MockMvc tests (the final code) |
 
-For example: `git checkout step-3`.
+To try a step locally, run `git log --oneline`, then `git checkout` the commit you want.
 
 The prompts used in the video are in [PROMPTS.md](PROMPTS.md).
 

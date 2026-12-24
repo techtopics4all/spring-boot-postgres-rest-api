@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: employee-api
+  datasource:
+    url: jdbc:postgresql://localhost:5432/employees
+    username: employee_app
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  jackson:
+    serialization:
+      indent-output: true
+server:
+  port: 8080
+logging:
+  pattern:
+    console: "%d{HH:mm:ss} %-5level %logger{0} - %msg%n"
